@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a4935">
+<title>케이뱅크 전략실 연말 빙고</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,'Noto Sans KR',sans-serif}body{background:radial-gradient(circle at top,#176647 0,#0a4935 42%,#062e25 72%,#66131c 120%);color:#fff;padding:24px;display:flex;justify-content:center}.app{width:min(900px,100%);text-align:center;margin:auto}.deco{font-size:26px;letter-spacing:10px}.title{font-size:clamp(28px,5vw,48px);margin:10px 0 6px}.sub{color:#ffe6af;margin:0 0 22px}.stage{background:#fff9eb;border:5px solid #d7aa43;border-radius:26px;padding:30px 18px;box-shadow:0 16px 40px #0005}.label{color:#941e28;font-weight:900;letter-spacing:2px}.name{color:#153f30;font-size:clamp(48px,11vw,92px);font-weight:900;min-height:130px;display:flex;align-items:center;justify-content:center}.progress{color:#78582d;font-weight:700}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 12px}button{border:0;border-radius:999px;padding:14px 24px;font-size:17px;font-weight:900;cursor:pointer;touch-action:manipulation}.draw{background:#d52734;color:#fff;box-shadow:0 7px 16px #0004}.reset{background:#fff;color:#951d27}button:disabled{opacity:.45;cursor:not-allowed}.remaining{color:#ffe3a4;font-weight:700}.historyBox{margin-top:18px;padding:15px;background:#ffffff13;border:1px solid #ffffff37;border-radius:18px}.historyTitle{font-weight:900;color:#ffe3a4;margin-bottom:10px}.history{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-height:210px;overflow:auto}.chip{background:#fff;color:#173f31;border-radius:999px;padding:7px 11px;font-size:14px;font-weight:800}.chip.latest{background:#f5ca4b;color:#4f3005}.empty{color:#e8dfcf;font-size:14px}@media(max-width:520px){body{padding:12px}.stage{padding:24px 10px}.actions button{width:100%}.deco{letter-spacing:5px;font-size:22px}.history{max-height:170px}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="deco">❄ 🎄 🎁 🎄 ❄</div>
+<h1 class="title">케이뱅크 전략실 연말 빙고</h1>
+<p class="sub">이름을 한 명씩 랜덤으로 뽑아보세요!</p>
+<section class="stage">
+<div class="label">🎅 NEXT PERSON 🎅</div>
+<div class="name" id="name" aria-live="polite">READY!</div>
+<div class="progress" id="progress">아직 추첨 전입니다.</div>
+</section>
+<div class="actions">
+<button class="draw" id="draw" type="button">🎁 다음 이름 뽑기</button>
+<button class="reset" id="reset" type="button">↻ 처음부터 다시 시작</button>
+</div>
+<div class="remaining" id="remaining"></div>
+<section class="historyBox">
+<div class="historyTitle">🎄 지금까지 나온 이름</div>
+<div class="history" id="history"></div>
+</section>
+</main>
+<script>
+const names=['변승철','김미현','이형준','구태운','안효권','김희진','김담이','이연수','김세준','신다혜','조상아','박명진','이경호','김지연','허진희','박민욱','윤소정','고태훈','이주원','최승호','최재혁','정지수','이승규','정희진','정현숙','권혁주','양사록','김성무','이재영','이성진','이찬하','윤승욱','천한식','김수연','신우주','양동원','권고운','안효은','권기현','원지은','박우진','김대의','함지우','박수정','강예은','정지황','변우혁','방승욱','조효진','김민지','서정은','고영민','이준형'];
+const nameEl=document.querySelector('#name'),progress=document.querySelector('#progress'),remaining=document.querySelector('#remaining'),history=document.querySelector('#history'),drawBtn=document.querySelector('#draw'),resetBtn=document.querySelector('#reset');
+let pool=[],drawn=[];
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function render(){remaining.textContent=`남은 인원: ${pool.length}명`;history.innerHTML='';if(!drawn.length){history.innerHTML='<div class="empty">아직 뽑힌 사람이 없습니다.</div>'}else{drawn.forEach((n,i)=>{const s=document.createElement('span');s.className='chip'+(i===drawn.length-1?' latest':'');s.textContent=`${i+1}. ${n}`;history.appendChild(s)})}drawBtn.disabled=pool.length===0;if(pool.length===0&&drawn.length){progress.textContent='🎉 모든 이름이 추첨되었습니다!';drawBtn.textContent='🎄 추첨 완료'}}
+function reset(){pool=shuffle(names);drawn=[];nameEl.textContent='READY!';progress.textContent='아직 추첨 전입니다.';drawBtn.textContent='🎁 다음 이름 뽑기';render()}
+function draw(){if(!pool.length)return;const n=pool.pop();drawn.push(n);nameEl.textContent=n;progress.textContent=`${drawn.length}번째 추첨 · 전체 ${names.length}명 중 ${drawn.length}명 등장`;render()}
+drawBtn.addEventListener('click',draw);resetBtn.addEventListener('click',reset);reset();
+</script>
+</body>
+</html>
